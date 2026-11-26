@@ -6,14 +6,12 @@ import com.biblioteca.model.Membro;
 import com.biblioteca.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 
 @RestController
-@Controller
 public class EmprestimoController {
 
     private final LivroRepository livroRepository;
