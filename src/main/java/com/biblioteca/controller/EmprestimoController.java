@@ -1,10 +1,11 @@
 package com.biblioteca.controller;
 
+import com.biblioteca.controller.dto.EmprestimoRequestDTO;
+import com.biblioteca.controller.dto.EmprestimoResponseDTO;
 import com.biblioteca.model.Emprestimo;
 import com.biblioteca.model.Livro;
 import com.biblioteca.model.Membro;
 import com.biblioteca.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;

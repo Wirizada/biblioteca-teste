@@ -1,4 +1,4 @@
-package com.biblioteca.repository;
+package com.biblioteca.controller.dto;
 
 import java.util.UUID;
 
