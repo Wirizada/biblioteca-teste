@@ -15,11 +15,15 @@ import java.time.LocalDate;
 @RestController
 @Controller
 public class EmprestimoController {
-    @Autowired
-    private LivroRepositoryEmMemoria livroRepository;
 
-    @Autowired
-    private MembroRepositoryEmMemoria membroRepository;
+    private final LivroRepository livroRepository;
+
+    private final MembroRepository membroRepository;
+
+    public EmprestimoController(LivroRepository livroRepository, MembroRepository membroRepository){
+        this.livroRepository = livroRepository;
+        this.membroRepository = membroRepository;
+    }
 
     @PostMapping("/emprestimos")
     @ResponseStatus(HttpStatus.CREATED)
