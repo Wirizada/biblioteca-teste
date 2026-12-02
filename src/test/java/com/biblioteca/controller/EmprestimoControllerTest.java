@@ -9,10 +9,16 @@ import com.biblioteca.repository.MembroRepositoryEmMemoria;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -22,6 +28,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class EmprestimoControllerTest {
+
+    @TestConfiguration
+    static class ClockTest {
+        @Bean
+        @Primary
+        Clock relogioParado() {
+            return Clock.fixed(Instant.parse("2026-11-12T10:00:00Z"), ZoneOffset.UTC);
+        }
+    }
 
     @Autowired
     private EmprestimoController emprestimoController;
@@ -73,7 +88,7 @@ class EmprestimoControllerTest {
                     livroTeste.getId() + "\"}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.emprestimoId").exists())
-            .andExpect(jsonPath("$.dataDevolucao").exists());
+            .andExpect(jsonPath("$.dataDevolucao").value("2026-11-26"));
     }
 
     @Test

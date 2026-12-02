@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Clock;
 import java.time.LocalDate;
 
 @RestController
@@ -19,9 +20,12 @@ public class EmprestimoController {
 
     private final MembroRepository membroRepository;
 
-    public EmprestimoController(LivroRepository livroRepository, MembroRepository membroRepository){
+    private final Clock clock;
+
+    public EmprestimoController(LivroRepository livroRepository, MembroRepository membroRepository, Clock clock){
         this.livroRepository = livroRepository;
         this.membroRepository = membroRepository;
+        this.clock = clock;
     }
 
     @PostMapping("/emprestimos")
@@ -34,7 +38,7 @@ public class EmprestimoController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Membro inexistente"));
 
         try {
-            Emprestimo response = Emprestimo.criarEmprestimo(livroId, membroId, LocalDate.now());
+            Emprestimo response = Emprestimo.criarEmprestimo(livroId, membroId, LocalDate.now(clock));
             return new EmprestimoResponseDTO(response.getId(), response.getDataDevolucao());
         } catch (IllegalStateException exception){
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
