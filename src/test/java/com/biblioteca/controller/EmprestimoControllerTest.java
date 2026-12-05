@@ -39,9 +39,6 @@ class EmprestimoControllerTest {
     }
 
     @Autowired
-    private EmprestimoController emprestimoController;
-
-    @Autowired
     private MockMvc mockMvc;
 
     @Autowired
