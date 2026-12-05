@@ -38,8 +38,8 @@ public class EmprestimoController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Membro inexistente"));
 
         try {
-            Emprestimo response = Emprestimo.criarEmprestimo(livro, membro, LocalDate.now(clock));
-            return new EmprestimoResponseDTO(response.getId(), response.getDataDevolucao());
+            Emprestimo emprestimo = Emprestimo.criarEmprestimo(livro, membro, LocalDate.now(clock));
+            return new EmprestimoResponseDTO(emprestimo.getId(), emprestimo.getDataDevolucao());
         } catch (IllegalStateException exception){
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
         }
