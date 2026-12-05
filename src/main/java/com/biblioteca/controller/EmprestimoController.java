@@ -31,14 +31,14 @@ public class EmprestimoController {
     @PostMapping("/emprestimos")
     @ResponseStatus(HttpStatus.CREATED)
     public EmprestimoResponseDTO realizarEmprestimo(@RequestBody EmprestimoRequestDTO request) {
-        Livro livroId = livroRepository.buscarPorId(request.livroId())
+        Livro livro = livroRepository.buscarPorId(request.livroId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Livro inexistente"));
 
-        Membro membroId = membroRepository.buscarPorId(request.membroId())
+        Membro membro = membroRepository.buscarPorId(request.membroId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Membro inexistente"));
 
         try {
-            Emprestimo response = Emprestimo.criarEmprestimo(livroId, membroId, LocalDate.now(clock));
+            Emprestimo response = Emprestimo.criarEmprestimo(livro, membro, LocalDate.now(clock));
             return new EmprestimoResponseDTO(response.getId(), response.getDataDevolucao());
         } catch (IllegalStateException exception){
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
