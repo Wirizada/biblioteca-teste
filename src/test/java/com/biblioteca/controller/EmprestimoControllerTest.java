@@ -55,8 +55,9 @@ class EmprestimoControllerTest {
         livroRepositoryEmMemoria.salvar(livroTeste);
 
         mockMvc.perform(post("/emprestimos").contentType("application/json")
-                .content("{\"livroId\":\"" + livroTeste.getId() + "\"}"))
-            .andExpect(status().isNotFound());
+                        .content("{\"livroId\":\"" + livroTeste.getId() + "\"}"))
+                .andExpect(status().isNotFound())
+                .andExpect(status().reason("Membro inexistente"));
     }
 
     @Test
@@ -67,8 +68,9 @@ class EmprestimoControllerTest {
         membroRepositoryEmMemoria.salvar(membroTeste);
 
         mockMvc.perform(post("/emprestimos").contentType("application/json")
-                .content("{\"membroId\":\"" + membroTeste.getId() + "\"}"))
-            .andExpect(status().isNotFound());
+                        .content("{\"membroId\":\"" + membroTeste.getId() + "\"}"))
+                .andExpect(status().isNotFound())
+                .andExpect(status().reason("Livro inexistente"));
     }
 
     @Test
@@ -81,11 +83,11 @@ class EmprestimoControllerTest {
         membroRepositoryEmMemoria.salvar(membroTeste);
 
         mockMvc.perform(post("/emprestimos").contentType("application/json")
-                .content("{\"membroId\":\"" + membroTeste.getId() + "\",\"livroId\":\"" +
-                    livroTeste.getId() + "\"}"))
-            .andExpect(status().isCreated())
-            .andExpect(jsonPath("$.emprestimoId").exists())
-            .andExpect(jsonPath("$.dataDevolucao").value("2026-11-26"));
+                        .content("{\"membroId\":\"" + membroTeste.getId() + "\",\"livroId\":\"" +
+                                livroTeste.getId() + "\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.emprestimoId").exists())
+                .andExpect(jsonPath("$.dataDevolucao").value("2026-11-26"));
     }
 
     @Test
@@ -98,10 +100,10 @@ class EmprestimoControllerTest {
         membroRepositoryEmMemoria.salvar(membroTeste);
 
         mockMvc.perform(post("/emprestimos").contentType("application/json")
-                .content("{\"membroId\":\"" + membroTeste.getId() + "\",\"livroId\":\"" +
-                    livroTeste.getId() + "\"}"))
-            .andExpect(status().isConflict())
-            .andExpect(status().reason("Livro não está disponivel para emprestimo."));
+                        .content("{\"membroId\":\"" + membroTeste.getId() + "\",\"livroId\":\"" +
+                                livroTeste.getId() + "\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(status().reason("Livro não está disponivel para emprestimo."));
     }
 
     @Test
