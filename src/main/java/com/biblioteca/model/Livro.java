@@ -58,6 +58,10 @@ public class Livro {
         this.status = Status.DISPONIVEL;
     }
 
+    public static Livro criarLivro(String titulo, String autor) {
+        return new Livro(UUID.randomUUID(), titulo, Status.DISPONIVEL, autor);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Livro livro)) return false;
