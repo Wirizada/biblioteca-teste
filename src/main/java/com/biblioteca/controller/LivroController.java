@@ -5,13 +5,11 @@ import com.biblioteca.controller.dto.LivroResponseDTO;
 import com.biblioteca.model.Livro;
 import com.biblioteca.service.LivroService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/livros")
@@ -37,5 +35,18 @@ public class LivroController {
         } catch (IllegalArgumentException exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, exception.getMessage());
         }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<LivroResponseDTO> listarLivros(@PathVariable UUID id) {
+        return livroService.buscarLivroPorId(id)
+                .map(livro -> new LivroResponseDTO(
+                        livro.getId(),
+                        livro.getTitulo(),
+                        livro.getAutor(),
+                        livro.getStatus()
+                ))
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
