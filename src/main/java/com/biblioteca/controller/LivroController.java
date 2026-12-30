@@ -38,7 +38,7 @@ public class LivroController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LivroResponseDTO> listarLivros(@PathVariable UUID id) {
+    public ResponseEntity<LivroResponseDTO> buscarLivroPorId(@PathVariable UUID id) {
         return livroService.buscarLivroPorId(id)
                 .map(livro -> new LivroResponseDTO(
                         livro.getId(),
