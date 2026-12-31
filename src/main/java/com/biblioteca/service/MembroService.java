@@ -21,6 +21,12 @@ public class MembroService {
             throw new IllegalArgumentException();
         }
 
+        Optional<Membro> membroExistente = membroRepository.buscarPorCPF(cpf);
+
+        if (membroExistente.isPresent()) {
+            throw new IllegalStateException("CPF já utilizado");
+        }
+
         Membro membroSalvo = Membro.criarMembro(nome, cpf);
 
         membroRepository.salvar(membroSalvo);
