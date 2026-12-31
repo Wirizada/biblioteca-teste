@@ -43,6 +43,7 @@ class MembroControllerTest {
 
         mockMvc.perform(get("/membros/{id}", id))
                 .andExpect(jsonPath("$.nome").value("Gabriel Souza"))
+                .andExpect(jsonPath("$.cpf").doesNotExist())
                 .andExpect(status().isOk());
     }
 
