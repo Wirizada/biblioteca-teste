@@ -1,5 +1,7 @@
 package com.biblioteca.model;
 
+import com.biblioteca.model.enums.Status;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -52,6 +54,10 @@ public class Membro {
         }
 
         livrosEmprestados.add(emprestimo);
+    }
+
+    public static Membro criarMembro(String nome, String cpf) {
+        return new Membro(UUID.randomUUID(), nome, cpf);
     }
 
     public boolean temVaga() {
