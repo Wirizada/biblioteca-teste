@@ -62,11 +62,23 @@ class MembroControllerTest {
         mockMvc.perform(post("/membros")
                         .contentType("application/json")
                         .content("""
-                        {"nome": "Gabriel Vaz", "cpf": "12345678900"}
+                        {"nome": "Gabriel Vaz", "cpf": "12345678911"}
                         """))
                 .andExpect(jsonPath("$.nome").value("Gabriel Vaz"))
                 .andExpect(jsonPath("$.cpf").doesNotExist())
                 .andExpect(status().isCreated());
+    }
+
+    @Test
+    void naoCriarMembroComOMesmoCPF() throws Exception {
+        membroRepository.salvar(new Membro(UUID.randomUUID(), "João Costa", "12345678901"));
+
+        mockMvc.perform(post("/membros")
+                        .contentType("application/json")
+                        .content("""
+                                {"nome": "Gabriel Vaz", "cpf": "12345678901"}
+                                """))
+                .andExpect(status().isConflict());
     }
 
 }

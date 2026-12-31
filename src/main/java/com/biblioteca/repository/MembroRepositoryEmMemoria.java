@@ -1,6 +1,5 @@
 package com.biblioteca.repository;
 
-import com.biblioteca.model.Livro;
 import com.biblioteca.model.Membro;
 import org.springframework.stereotype.Repository;
 
@@ -22,5 +21,14 @@ public class MembroRepositoryEmMemoria implements MembroRepository{
     @Override
     public void salvar(Membro membro) {
         listaDeMembros.put(membro.getId(), membro);
+    }
+
+    @Override
+    public Optional<Membro> buscarPorCPF(String cpf) {
+
+        return listaDeMembros.values().stream()
+                .filter(membro -> membro.getCpf()
+                        .equals(cpf))
+                .findFirst();
     }
 }
